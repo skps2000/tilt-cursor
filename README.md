@@ -10,9 +10,15 @@ A Windows cursor theme that leans into movement and settles when you stop. Toggl
 
 ## Quick start
 
-Open the EXE, then switch **커서 테마** (cursor theme) on. **이동 시 회전** (tilt on movement) controls the background helper and its login shortcut. The UI is in Korean. Close the window to keep the settings, or reopen it and turn the first switch off to restore your previous cursors. Turn it off before deleting the app. No admin privileges or internet connection required. This is an unsigned community utility.
+Tilt Cursor follows the Windows display language at launch. It uses Korean on Korean systems and English everywhere else.
+
+Open the EXE and turn on **Cursor theme**. **Tilt on movement** controls the background helper and its login shortcut. Close the window to keep the settings, or reopen it and turn the first switch off to restore your previous cursors. Turn it off before deleting the app. No admin privileges or internet connection required. This is an unsigned community utility.
+
+![English settings window](settings.png)
 
 ## 사용법
+
+실행할 때 Windows 표시 언어가 한국어면 한국어로, 그 외에는 영어로 표시합니다.
 
 1. Windows 10 또는 11에서 TiltCursor.exe를 실행하세요. 첫 실행만으로 커서를 변경하지 않습니다.
 2. **커서 테마**를 켜면 현재 계정의 일반, 링크, 텍스트, 크기 조절 4종, 대기, 백그라운드 작업 커서가 바뀝니다.
@@ -31,4 +37,3 @@ Open the EXE, then switch **커서 테마** (cursor theme) on. **이동 시 회�
 ## Build
 
 On Windows x64 with .NET Framework 4.8, Python 3.10+ and Pillow 10+, run `powershell -NoProfile -File .\build.ps1` in a clean checkout. The output is `build\TiltCursor.exe`. Only the build requires Python. The controls are in Korean. The cursor artwork is generated locally by assets.py.
-

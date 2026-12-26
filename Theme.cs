@@ -21,13 +21,13 @@ static class Theme {
     public static bool Active {get{using(var k=Open(false))return Array.Exists(roles,r=>Mine(k,r));}}
     public static bool Moving {get{EventWaitHandle ev;if(!EventWaitHandle.TryOpenExisting(@"Local\CodexPointerTilt_26",out ev))return false;ev.Dispose();return true;}}
     [DllImport("user32.dll")] static extern bool SystemParametersInfo(int a,int b,IntPtr c,int d);
-    static void Reload(){if(!SystemParametersInfo(87,0,IntPtr.Zero,2))throw new IOException("Windows에서 포인터 설정을 읽지 못했습니다.");}
+    static void Reload(){if(!SystemParametersInfo(87,0,IntPtr.Zero,2))throw new IOException(Ui.Text("Windows에서 포인터 설정을 읽지 못했습니다.", "Windows could not reload your cursor settings."));}
     static void Stop(){
         EventWaitHandle ev;
         if(EventWaitHandle.TryOpenExisting(@"Local\CodexPointerTilt_26",out ev)){
             using(ev)ev.Set();
             for(int i=0;i<100 && Moving;i++)Thread.Sleep(25);
-            if(Moving)throw new IOException("회전 기능 종료를 기다린 후 다시 시도하세요.");
+            if(Moving)throw new IOException(Ui.Text("회전 기능 종료를 기다린 후 다시 시도하세요.", "Wait for the tilt helper to stop, then try again."));
             Thread.Sleep(80);
         }
     }
@@ -45,7 +45,7 @@ static class Theme {
         if(!File.Exists(link)&&!enable)return;
         dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
         dynamic sc=shell.CreateShortcut(link);
-        if(File.Exists(link)&&!String.Equals((string)sc.TargetPath,engine,StringComparison.OrdinalIgnoreCase))throw new IOException("시작 프로그램에 같은 이름의 다른 바로 가기가 있습니다.");
+        if(File.Exists(link)&&!String.Equals((string)sc.TargetPath,engine,StringComparison.OrdinalIgnoreCase))throw new IOException(Ui.Text("시작 프로그램에 같은 이름의 다른 바로 가기가 있습니다.", "A different startup shortcut already uses this name."));
         if(enable){sc.TargetPath=engine;sc.Arguments="";sc.WorkingDirectory=root;sc.Description="Tilt Cursor";sc.Save();}
         else File.Delete(link);
     }
@@ -68,7 +68,7 @@ static class Theme {
             var orig=File.Exists(backup)?json.Deserialize<Dictionary<string,string>>(File.ReadAllText(backup)):new Dictionary<string,string>();
             foreach(string r in roles){
                 if(Mine(k,r)){
-                    if(!orig.ContainsKey(r))throw new IOException("복구 데이터가 없습니다. Windows 마우스 설정을 확인하세요.");
+                    if(!orig.ContainsKey(r))throw new IOException(Ui.Text("복구 데이터가 없습니다. Windows 마우스 설정을 확인하세요.", "No cursor backup was found. Check your Windows mouse settings."));
                 }else{
                     orig[r]=before[r];
                     if(before[r]!=null)orig[r+"Kind"]=before[r+"Kind"];
@@ -92,7 +92,7 @@ static class Theme {
                 if(enable&&motion){
                     using(var p=Process.Start(engine)){
                         for(int i=0;i<60 && !Moving && !p.HasExited;i++)Thread.Sleep(25);
-                        if(p.WaitForExit(100)||!Moving)throw new IOException("회전 기능을 시작할 수 없습니다.");
+                        if(p.WaitForExit(100)||!Moving)throw new IOException(Ui.Text("회전 기능을 시작할 수 없습니다.", "The tilt helper could not start."));
                     }
                 }
             }catch{
