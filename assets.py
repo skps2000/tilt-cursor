@@ -27,7 +27,19 @@ def paint(role,j,n):
   d.line(ps,fill=color,width=w,joint='curve')
   for x,y in [ps[0],ps[-1]]:
    d.ellipse((x-r,y-r,x+r-1,y+r-1),fill=color)
- if role=='IBeam':
+ if role=='Hand':
+  # The index fingertip stays fixed at (12, 3) on the 32 px grid.
+  fingers=[(12,5.4),(16.7,12),(21.2,13.2),(25.4,15.1)]
+  for c,pad in [('white',1.65),('black',0)]:
+   for x,y in fingers:
+    stroke([(x,y),(x,20)],4.6+2*pad,c)
+   stroke([(5.4,16.8),(12.1,24.4)],5.0+2*pad,c)
+   palm=[(12,17),(25.4,18),(25,22.2),(22.6,27),(14,27),(11.8,24)]
+   d.polygon([(round(8*x),round(8*y)) for x,y in palm],fill=c)
+   stroke(palm+[palm[0]],4.4+2*pad,c)
+  for x,y in [(14.4,10.3),(19,11),(23.4,12.5)]:
+   stroke([(x,y),(x,y+4.5)],1.1,'white')
+ elif role=='IBeam':
   for c,w in [('white',5.0),('black',2.4)]:
    stroke([(16,5),(16,27)],w,c)
    for y in [5,27]:stroke([(12,y),(20,y)],w,c)
@@ -52,7 +64,7 @@ def cur(role,j):
  if j and role=="Arrow":sizes=[32,48,64]
  head=st.pack('<3H',0,2,len(sizes));data=b''
  for n in sizes:
-  if role in ('Arrow','Hand'):
+  if role=='Arrow':
    layer=Image.new('RGBA',(512,512))
    layer.alpha_composite(arrow.resize((258,269),Image.Resampling.LANCZOS),(204,204))
    layer=layer.rotate(-j,center=(256,256),resample=Image.Resampling.BICUBIC)
@@ -65,6 +77,9 @@ def cur(role,j):
   else:
    im=paint(role,j,n)
    x,y=(round(3*n/32),round(9*n/32)) if role=='AppStarting' else (n//2,n//2)
+   if role=='Hand':
+    x,y=round(12*n/32),round(3*n/32)
+    assert im.getpixel((x,y))[3]>200
   im=im.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
   mask=im.getchannel('A').point(lambda v:255 if not v else 0).convert('1').tobytes()
   w=n//8
@@ -84,8 +99,8 @@ for role in roles[-2:]:
 for role in ['Arrow','Hand','IBeam']:(out/(role+'.cur')).write_bytes(cur(role,0))
 (out/'frames').mkdir(exist_ok=True)
 for j in range(-68,69,2):(out/'frames'/f'{j}.cur').write_bytes(cur('Arrow',j))
-strip=Image.new('RGBA',(672,96))
-for i,role in enumerate(['Arrow','IBeam']+roles[:5]):
+strip=Image.new('RGBA',(768,96))
+for i,role in enumerate(['Arrow','Hand','IBeam']+roles[:5]):
  pic=arrow.resize((96,96),Image.Resampling.LANCZOS) if not i else paint(role,0,80)
  strip.alpha_composite(pic,(96*i+(96-pic.width)//2,(96-pic.height)//2))
 strip.save('build/strip.png')

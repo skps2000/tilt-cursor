@@ -6,7 +6,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
 [assembly:AssemblyTitle("Tilt Cursor")]
-[assembly:AssemblyVersion("1.1.0.0")]
+[assembly:AssemblyVersion("1.2.0.0")]
 static class Ui {
     // Respect the Windows display language, independently of regional formats.
     public static bool Korean {
@@ -79,9 +79,9 @@ class PanelApp:Form{
         Label(g,on?Ui.Text("적용 중", "On"):Ui.Text("꺼짐", "Off"),391,30,12,on?"AEF1C6":"C3C7CF",true);
         Pill(g,24,77,424,137,18,C("AFEDCB"));
         for(int x=42;x<440;x+=16)for(int y=91;y<210;y+=16)Pill(g,x,y,2,2,1,C("8DD5B0"));
-        for(int i=0;i<7;i++){
+        for(int i=0;i<8;i++){
             int a=i==0?58:45;
-            g.DrawImage(strip,new Rectangle(65+57*i-a/2,146-a/2,a,a),96*i,0,96,96,GraphicsUnit.Pixel);
+            g.DrawImage(strip,new Rectangle(61+50*i-a/2,146-a/2,a,a),96*i,0,96,96,GraphicsUnit.Pixel);
         }
         Pill(g,24,230,424,163,18,C("23262D"));using(var pen=new Pen(C("373B44")))g.DrawLine(pen,45,311,425,311);
         Label(g,Ui.ThemeLabel,43,247,17,"FFFFFF",true);
@@ -89,7 +89,7 @@ class PanelApp:Form{
         Label(g,Ui.MotionLabel,43,327,17,on?"FFFFFF":"A7ACB5",true);
         Label(g,Ui.Text("켜면 로그인할 때 회전 기능이 시작됩니다.", "Start the tilt helper when you sign in."),43,354,13,"B7BDC9");
         Label(g,Ui.Text("설정은 창을 닫아도 유지됩니다.", "Settings stay active after you close this window."),25,420,13,"B7BDC9");
-        Label(g,"v1.1.0",399,421,12,"A6AFBA");
+        Label(g,"v1.2.0",399,421,12,"A6AFBA");
     }
     [STAThread] static void Main(){
         SetProcessDPIAware();

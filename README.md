@@ -1,12 +1,14 @@
 # Tilt Cursor
 
-A Windows cursor theme that leans into movement and settles when you stop. Toggle the theme and rotation independently. Turning the theme off restores your previous pointers.
+A Windows cursor theme that leans into movement and settles when you stop. A steady pointing hand marks links. Toggle the theme and rotation independently. Turning the theme off restores your previous pointers.
 
 마우스를 움직이면 진행 방향에 따라 기울고, 멈추면 제자리로 돌아오는 Windows 커서입니다. 검은색 몸체와 흰 테두리로 밝은 배경과 어두운 배경에서 모두 보이도록 만들었습니다.
 
 ![Illustrated motion preview](demo.gif)
 
 [Download TiltCursor.exe](https://github.com/skps2000/tilt-cursor/releases/latest/download/TiltCursor.exe) · Windows 10/11 · MIT
+
+**Updating from an earlier version?** Open the new EXE, then switch Cursor theme off and back on to refresh the cursor files.
 
 ## Quick start
 
@@ -22,7 +24,7 @@ Open the EXE and turn on **Cursor theme**. **Tilt on movement** controls the bac
 
 1. Windows 10 또는 11에서 TiltCursor.exe를 실행하세요. 첫 실행만으로 커서를 변경하지 않습니다.
 2. **커서 테마**를 켜면 현재 계정의 일반, 링크, 텍스트, 크기 조절 4종, 대기, 백그라운드 작업 커서가 바뀝니다.
-3. **이동 시 회전**을 켜면 일반·링크 커서가 움직일 때 기울어집니다. 창을 닫아도 유지되며 다음 로그인 때 자동 시작합니다. 이 옵션만 끄면 회전 프로그램이 종료되고 로딩 애니메이션은 유지됩니다.
+3. **이동 시 회전**을 켜면 일반 화살표가 움직일 때 기울어집니다. 링크 위에서는 검지로 가리키는 손 모양이 고정됩니다. 창을 닫아도 유지되며 다음 로그인 때 자동 시작합니다. 이 옵션만 끄면 회전 프로그램이 종료되고 로딩 애니메이션은 유지됩니다.
 4. **커서 테마**를 끄면 이전 포인터로 돌아가며 자동 실행도 해제됩니다. 설정을 바꾸려면 같은 EXE를 다시 여세요.
 
 ## 저장 위치와 제거
